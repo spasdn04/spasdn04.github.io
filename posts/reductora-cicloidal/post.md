@@ -15,7 +15,7 @@ La geometría se puede explorar directamente aquí — es el modelo CAD real del
 prototipo, con la carcasa, el anillo de rodillos y los dos discos cicloidales:
 
 ```modelo3d
-src: modelo.stl
+src: modelo.glb
 alto: 500
 pie: Conjunto de la reductora — arrastra para rotar, rueda para hacer zoom
 ```

@@ -28,7 +28,14 @@ un tiempo fijo, para que no se quede encendida vaciando la batería:
 
 La PCB se diseñó en KiCad: doble cara, **52 × 36 mm**, componentes THT
 (pensada para soldar a mano con estañador) y cuatro taladros M3 en las
-esquinas para fijarla al estanco.
+esquinas para fijarla al estanco. Aquí está el modelo 3D exportado
+directamente del proyecto de KiCad, con sus componentes:
+
+```modelo3d
+src: placa.glb
+alto: 460
+pie: La placa con sus componentes — gírala para ver el plano de masa inferior
+```
 
 ![Cara superior de la PCB](img/render_top.png "Cara superior: señal y potencia")
 
