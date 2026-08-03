@@ -36,10 +36,10 @@ Peso recomendado: por debajo de ~15 MB por modelo para que cargue rápido.
 
 ## Publicar en internet (gratis, con GitHub Pages)
 
-1. Crea un repositorio en GitHub (p. ej. `spasdn04s.github.io`).
+1. Crea un repositorio en GitHub (p. ej. `spasdn04.github.io`).
 2. Sube todo el contenido de esta carpeta al repositorio.
 3. En el repositorio: Settings → Pages → Source: rama `main`, carpeta `/`.
-4. En unos minutos el portfolio queda en `https://spasdn04s.github.io`.
+4. En unos minutos el portfolio queda en `https://spasdn04.github.io`.
 
 Antes de publicar, revisa los comentarios `<!-- REVISA: ... -->` de las dos
 entradas iniciales: son borradores que conviene completar. Y decide si
