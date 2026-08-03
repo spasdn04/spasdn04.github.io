@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spas Dimitrov · Portfolio</title>
+  <meta name="description" content="Portfolio de Spas Dimitrov — ingeniería mecánica: diseño CAD, simulación y proyectos de electrónica.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica el tema guardado antes de pintar para evitar parpadeo
+    (function () {
+      const guardado = localStorage.getItem("tema");
+      const oscuro = guardado ? guardado === "oscuro"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (oscuro) document.documentElement.dataset.theme = "dark";
+    })();
+  </script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="principal">
+      <a class="marca" href="index.html">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+        </svg>
+        Spas Dimitrov
+      </a>
+      <div class="acciones-cabecera">
+        <button class="boton-tema" id="botonTema" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Spas Dimitrov</h1>
+      <p class="subtitulo">
+        Estudiante de Ingeniería Mecánica en la Universidad de Salamanca.
+        Diseño de máquinas, simulación y prototipado — del CAD al banco de pruebas.
+      </p>
+      <div class="chips">
+        <span class="chip">Diseño CAD</span>
+        <span class="chip">Simulación</span>
+        <span class="chip">MATLAB</span>
+        <span class="chip">Formula Student</span>
+        <span class="chip">Electrónica</span>
+        <span class="chip">Impresión 3D</span>
+      </div>
+      <div class="enlaces-hero">
+        <!-- El CV contiene datos personales (teléfono). Para publicarlo: quita
+             assets/cv.pdf de .gitignore y descomenta esta línea.
+        <a class="boton primario" href="assets/cv.pdf" target="_blank" rel="noopener">Descargar CV</a>
+        -->
+        <a class="boton" href="https://github.com/spasdn04s" target="_blank" rel="noopener">GitHub</a>
+        <a class="boton" href="mailto:sdn@usal.es">Contacto</a>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2 class="titulo-seccion">Proyectos</h2>
+      <div class="grid-proyectos" id="gridProyectos">
+        <!-- Las tarjetas se generan desde posts/posts.json -->
+      </div>
+    </section>
+
+    <footer class="pie">
+      <span>© <span id="anio"></span> Spas Dimitrov</span>
+      <span>Hecho con HTML, three.js y Chart.js — sin frameworks.</span>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

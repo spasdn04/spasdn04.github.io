@@ -1,0 +1,20 @@
+{
+  "posts": [
+    {
+      "slug": "reductora-cicloidal",
+      "titulo": "Reductora cicloidal de dos discos",
+      "fecha": "2026-08-03",
+      "resumen": "Diseño y análisis dinámico de una reductora cicloidal compacta con dos discos desfasados 180°: modelado CAD, simulación del contacto y análisis espectral de vibraciones.",
+      "etiquetas": ["CAD", "Simulación", "Dinámica", "TFG"],
+      "portada": "img/portada_render.png"
+    },
+    {
+      "slug": "achicador-piragua",
+      "titulo": "Achicador eléctrico para piragua",
+      "fecha": "2026-06-15",
+      "resumen": "Sistema de achique automático para piragua de travesía: electrónica de conmutación soft-latch, PCB a doble cara diseñada en KiCad y montaje THT soldado a mano.",
+      "etiquetas": ["Electrónica", "KiCad", "PCB", "Prototipado"],
+      "portada": "img/render_top.png"
+    }
+  ]
+}
