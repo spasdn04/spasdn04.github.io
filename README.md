@@ -33,6 +33,8 @@ cada una abre su visor en `modelo.html`.
 2. Guarda una captura en `modelos/img/` (mejor PNG con fondo transparente).
 3. Copia un bloque en `modelos/modelos.json` y cambia `slug`, `titulo`,
    `fecha`, `programa`, `resumen`, `datos`, `archivo` y `portada`.
+4. Si la pieza tiene simulación, añade el apartado opcional `simulacion`
+   (mira `probeta-traccion` como ejemplo).
 
 ## Modelos 3D
 

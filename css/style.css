@@ -202,6 +202,12 @@ h2.titulo-seccion::after {
 .tarjeta-modelo .portada { background: var(--visor-fondo); }
 .tarjeta-modelo .portada img { object-fit: contain; }
 #datosModelo .etiqueta { display: inline-block; }
+.leyenda-fem {
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  margin: -.6rem 0 .4rem; font-size: .85rem; color: var(--texto-suave);
+}
+.leyenda-fem .barra { width: min(320px, 55%); height: 12px; border-radius: 6px; }
+.prosa .pie-fem { text-align: center; font-size: .85rem; color: var(--texto-suave); margin: 0 0 1.6rem; }
 .resumen-modelo { max-width: 46rem; margin: .8rem 0 0; color: var(--texto-suave); }
 
 /* ===== Entrada (post) ===== */

@@ -9,7 +9,10 @@ document.getElementById("botonTema").addEventListener("click", () => {
   const oscuro = html.dataset.theme === "dark";
   if (oscuro) { delete html.dataset.theme; localStorage.setItem("tema", "claro"); }
   else { html.dataset.theme = "dark"; localStorage.setItem("tema", "oscuro"); }
+  if (grafica) aplicarTemaGrafica();
 });
+
+let grafica = null;
 
 const slug = new URLSearchParams(location.search).get("m");
 
@@ -39,6 +42,8 @@ fetch("modelos/modelos.json")
       color: modelo.color,
       autorotar: modelo.autorotar,
     });
+
+    if (modelo.simulacion) pintarSimulacion(modelo.simulacion);
   })
   .catch(err => {
     document.getElementById("tituloModelo").textContent = "Modelo no encontrado";
@@ -46,3 +51,73 @@ fetch("modelos/modelos.json")
       `<div class="aviso-error">No se pudo cargar el modelo (${err.message}).
        Vuelve al <a href="index.html#modelos">inicio</a>.</div>`;
   });
+
+// Apartado opcional «simulacion»: pieza deformada, curva, resultados y notas
+function pintarSimulacion(sim) {
+  const seccion = document.getElementById("simulacionModelo");
+  const parrafos = (sim.texto || []).map(t => `<p>${t}</p>`).join("");
+  const filas = (sim.resultados || [])
+    .map(([nombre, valor]) => `<tr><th scope="row">${nombre}</th><td>${valor}</td></tr>`).join("");
+  const notas = (sim.notas || []).map(n => `<li>${n}</li>`).join("");
+  const leyenda = sim.leyenda ? `
+    <div class="leyenda-fem">
+      <span>${sim.leyenda.min}</span>
+      <span class="barra" style="background: linear-gradient(to right, ${sim.leyenda.colores.join(", ")})"></span>
+      <span>${sim.leyenda.max}</span>
+    </div>` : "";
+
+  seccion.innerHTML = `
+    <h2>${sim.titulo}</h2>
+    ${parrafos}
+    <div class="visor3d" id="visorSimulacion"></div>
+    ${leyenda}
+    ${sim.pie ? `<p class="pie-fem">${sim.pie}</p>` : ""}
+    ${sim.grafica ? `<div class="grafica-caja"><div class="lienzo"><canvas role="img" aria-label="${sim.grafica.titulo}"></canvas></div></div>` : ""}
+    ${filas ? `<table>${filas}</table>` : ""}
+    ${notas ? `<h3>Limitaciones</h3><ul>${notas}</ul>` : ""}`;
+  seccion.hidden = false;
+
+  montarVisor(document.getElementById("visorSimulacion"), {
+    src: "modelos/" + sim.archivo,
+    alto: Math.min(460, Math.round(window.innerHeight * 0.55)),
+    autorotar: "no",
+  });
+
+  if (sim.grafica && typeof Chart !== "undefined") {
+    const g = sim.grafica;
+    grafica = new Chart(seccion.querySelector("canvas"), {
+      type: "line",
+      data: { datasets: [{
+        label: g.ejey,
+        data: g.puntos.map(([x, y]) => ({ x, y })),
+        borderWidth: 2, pointRadius: 2, tension: 0,
+      }] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: g.titulo, font: { size: 15 } },
+          legend: { display: false },
+        },
+        scales: {
+          x: { type: "linear", title: { display: true, text: g.ejex } },
+          y: { beginAtZero: true, title: { display: true, text: g.ejey } },
+        },
+      },
+    });
+    aplicarTemaGrafica();
+  }
+}
+
+function aplicarTemaGrafica() {
+  const color = nombre => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
+  const { options, data } = grafica;
+  data.datasets[0].borderColor = data.datasets[0].backgroundColor = color("--acento");
+  options.plugins.title.color = color("--texto");
+  for (const eje of Object.values(options.scales)) {
+    eje.ticks = { ...eje.ticks, color: color("--texto-suave") };
+    eje.grid = { ...eje.grid, color: color("--borde") };
+    eje.title.color = color("--texto");
+  }
+  grafica.update();
+}
