@@ -52,3 +52,39 @@ fetch("posts/posts.json")
        Abre el portfolio con <code>servidor.bat</code> — con doble clic en index.html
        el navegador bloquea la carga de archivos.</div>`;
   });
+
+// Modelos 3D sueltos (piezas sin memoria), desde modelos/modelos.json.
+// Si no hay ninguno, la sección se queda oculta.
+fetch("modelos/modelos.json")
+  .then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  })
+  .then(datos => {
+    const modelos = datos.modelos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+    if (!modelos.length) return;
+    const grid = document.getElementById("gridModelos");
+
+    for (const modelo of modelos) {
+      const tarjeta = document.createElement("a");
+      tarjeta.className = "tarjeta tarjeta-modelo";
+      tarjeta.href = "modelo.html?m=" + encodeURIComponent(modelo.slug);
+
+      const etiquetas = [modelo.programa, ...(modelo.datos || [])].filter(Boolean)
+        .map(e => `<span class="etiqueta">${e}</span>`).join("");
+
+      tarjeta.innerHTML = `
+        <div class="portada">
+          <img src="modelos/${modelo.portada}" alt="${modelo.titulo}" loading="lazy">
+        </div>
+        <div class="cuerpo">
+          <h3>${modelo.titulo}</h3>
+          <div class="etiquetas">${etiquetas}</div>
+        </div>`;
+      grid.appendChild(tarjeta);
+    }
+    document.getElementById("modelos").hidden = false;
+    // La sección aparece tarde: si se llega con #modelos, baja hasta ella
+    if (location.hash === "#modelos") document.getElementById("modelos").scrollIntoView();
+  })
+  .catch(err => console.error("No se pudieron cargar los modelos 3D:", err));

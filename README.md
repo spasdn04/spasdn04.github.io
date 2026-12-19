@@ -24,6 +24,16 @@ bloquea la carga de los archivos de las entradas.)
    `etiquetas` y `portada`.
 5. Abre `servidor.bat` y revisa el resultado.
 
+## Añadir un modelo 3D suelto
+
+Para piezas sin memoria. Salen en la sección "Modelos 3D" de la portada y
+cada una abre su visor en `modelo.html`.
+
+1. Guarda la pieza (.glb, .stl u .obj) en `modelos/`.
+2. Guarda una captura en `modelos/img/` (mejor PNG con fondo transparente).
+3. Copia un bloque en `modelos/modelos.json` y cambia `slug`, `titulo`,
+   `fecha`, `programa`, `resumen`, `datos`, `archivo` y `portada`.
+
 ## Modelos 3D
 
 | Origen | Cómo |
@@ -52,6 +62,8 @@ quieres el CV enlazado (está en `assets/cv.pdf`; si no, quita el botón de
 portfolio/
 ├─ index.html          Página principal (edita aquí tu presentación)
 ├─ post.html           Plantilla de entrada (no hace falta tocarla)
+├─ modelo.html         Página de un modelo suelto (no hace falta tocarla)
+├─ modelos/            Modelos 3D sueltos y su índice, modelos.json
 ├─ servidor.bat        Doble clic para ver el portfolio
 ├─ css/style.css       Estilos y colores (variables al principio)
 ├─ js/                 Lógica: grid, entradas, visor 3D, gráficas

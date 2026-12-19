@@ -198,6 +198,12 @@ h2.titulo-seccion::after {
   padding: .15rem .5rem;
 }
 
+/* ===== Modelos 3D sueltos ===== */
+.tarjeta-modelo .portada { background: var(--visor-fondo); }
+.tarjeta-modelo .portada img { object-fit: contain; }
+#datosModelo .etiqueta { display: inline-block; }
+.resumen-modelo { max-width: 46rem; margin: .8rem 0 0; color: var(--texto-suave); }
+
 /* ===== Entrada (post) ===== */
 .cabecera-post { padding: 2.2rem 0 .5rem; }
 .cabecera-post .volver { font-size: .9rem; font-weight: 600; }

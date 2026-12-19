@@ -75,7 +75,8 @@ function iniciar(contenedor, estado, opciones) {
     const tamano = caja.getSize(new THREE.Vector3()).length();
     objeto.position.sub(centro); // centra el modelo en el origen
 
-    const distancia = tamano * 0.62;
+    // En visores estrechos (móvil) se aleja para que la pieza no se corte
+    const distancia = tamano * 0.62 * Math.max(1, 1.35 / camara.aspect);
     camara.position.set(distancia, distancia * 0.55, distancia);
     camara.near = tamano / 100;
     camara.far = tamano * 10;

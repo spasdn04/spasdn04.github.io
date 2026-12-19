@@ -1,0 +1,24 @@
+{
+  "modelos": [
+    {
+      "slug": "engranaje-recto",
+      "titulo": "Engranaje recto",
+      "fecha": "2026-12-18",
+      "programa": "FreeCAD",
+      "resumen": "Engranaje recto de 20 dientes con perfil de evolvente y agujero central con chavetero. Los diámetros salen de una tabla de variables (módulo, número de dientes y ángulo de presión).",
+      "datos": ["Módulo 3", "20 dientes", "Ángulo de presión 20°", "Ø66 × 15 mm"],
+      "archivo": "engranaje-recto.glb",
+      "portada": "img/engranaje-recto.png"
+    },
+    {
+      "slug": "probeta-traccion",
+      "titulo": "Probeta de tracción",
+      "fecha": "2026-12-08",
+      "programa": "FreeCAD",
+      "resumen": "Probeta cilíndrica para ensayo de tracción, simétrica, con sección reducida de 10 mm de diámetro y cabezas de 20 mm.",
+      "datos": ["Sección Ø10 mm", "Cabezas Ø20 mm", "Longitud 130 mm"],
+      "archivo": "probeta-traccion.glb",
+      "portada": "img/probeta-traccion.png"
+    }
+  ]
+}
