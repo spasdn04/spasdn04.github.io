@@ -1,6 +1,37 @@
 {
   "modelos": [
     {
+      "slug": "perfil-l",
+      "titulo": "Perfil en L con taladros",
+      "fecha": "2026-12-29",
+      "programa": "FreeCAD",
+      "resumen": "Escuadra de chapa de 3 mm con dos taladros de fijación en el ala inferior y cinco taladros en el ala vertical.",
+      "datos": ["50 × 40 × 50 mm", "Espesor 3 mm", "2 taladros Ø8 mm", "5 taladros Ø6 mm", "Simulación FEM"],
+      "archivo": "perfil-l.glb",
+      "alejar": 1.5,
+      "portada": "img/perfil-l.png",
+      "simulacion": {
+        "titulo": "Simulación estática a flexión",
+        "texto": ["Análisis estático lineal por elementos finitos con Salome-Meca y Code_Aster, en acero (E = 210 GPa, ν = 0,3). Los dos taladros inferiores están fijos y los cinco superiores reciben una fuerza total de 100 N, perpendicular al ala vertical, que tiende a abrir la escuadra.", "La tensión alcanza 49 MPa en el radio interior del doblez y el extremo superior se desplaza 0,16 mm. Al pasar de 7.238 a 59.783 elementos, ambos valores cambian menos de un 1 %."],
+        "archivo": "perfil-l-fem.glb",
+        "alejar": 1.5,
+        "pie": "Pieza con la deformación ampliada 20 veces; las líneas marcan la forma original. El color es la tensión de von Mises, con la escala limitada a 54 MPa.",
+        "leyenda": {
+          "min": "0",
+          "max": "≥ 54 MPa",
+          "colores": ["#23171b", "#446aee", "#26bde1", "#40f392", "#96fa50", "#eed02d", "#ff801d", "#c92d0c", "#900d00"]
+        },
+        "resultados": [
+          ["Fuerza aplicada", "100 N"],
+          ["Tensión máxima en el doblez", "49 MPa"],
+          ["Desplazamiento máximo", "0,16 mm"],
+          ["Reacción en los apoyos", "100 N"],
+          ["Malla", "59.783 tetraedros de segundo orden"]
+        ],
+        "notas": ["La fuerza de 100 N es un valor de ejemplo. Como el cálculo es lineal, las tensiones y los desplazamientos crecen en proporción a la carga.", "Los taladros inferiores están fijos en toda su superficie, algo más rígido que un tornillo real, y no se modela el contacto con la base. Por eso la tensión en su borde no converge: sube de 53 a 81 MPa al refinar la malla, y no se toma como resultado."]
+      }
+    },
+    {
       "slug": "engranaje-recto",
       "titulo": "Engranaje recto",
       "fecha": "2026-12-18",

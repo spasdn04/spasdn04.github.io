@@ -41,6 +41,7 @@ fetch("modelos/modelos.json")
       alto: Math.min(560, Math.round(window.innerHeight * 0.6)),
       color: modelo.color,
       autorotar: modelo.autorotar,
+      alejar: modelo.alejar,
     });
 
     if (modelo.simulacion) pintarSimulacion(modelo.simulacion);
@@ -81,6 +82,7 @@ function pintarSimulacion(sim) {
     src: "modelos/" + sim.archivo,
     alto: Math.min(460, Math.round(window.innerHeight * 0.55)),
     autorotar: "no",
+    alejar: sim.alejar,
   });
 
   if (sim.grafica && typeof Chart !== "undefined") {

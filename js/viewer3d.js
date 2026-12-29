@@ -1,5 +1,5 @@
 // Visor 3D para modelos STL, GLB/GLTF y OBJ, basado en three.js.
-// Se usa desde post.js: montarVisor(contenedor, { src, alto, color, autorotar })
+// Se usa desde post.js: montarVisor(contenedor, { src, alto, color, autorotar, alejar })
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -76,7 +76,7 @@ function iniciar(contenedor, estado, opciones) {
     objeto.position.sub(centro); // centra el modelo en el origen
 
     // En visores estrechos (móvil) se aleja para que la pieza no se corte
-    const distancia = tamano * 0.62 * Math.max(1, 1.35 / camara.aspect);
+    const distancia = tamano * 0.62 * Math.max(1, 1.35 / camara.aspect) * (opciones.alejar || 1);
     camara.position.set(distancia, distancia * 0.55, distancia);
     camara.near = tamano / 100;
     camara.far = tamano * 10;
